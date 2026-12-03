@@ -1,5 +1,6 @@
 #include "kategorijos.h"
 #include "isvestis.h"
+#include "rusiavimas.h"
 #include <iostream>
 #include <algorithm>
 
@@ -21,13 +22,10 @@ void kategorijos(const vector<studentas> &s) {
         cout << "Duomenu nera - pirma nuskaityk arba sugeneruok duomenis.\n";
         return;
     }
+    pasirinktiRusiavima();
     Kategorijos k = dalintiStudentus(s);
-
-    auto pagalBala = [](const studentas &a, const studentas &b) {
-        return a.galutinisVid < b.galutinisVid;
-    };
-    sort(k.vargsiukai.begin(), k.vargsiukai.end(), pagalBala);
-    sort(k.kietiakiai.begin(), k.kietiakiai.end(), pagalBala);
+    rusiuotiPagalPasirinkima(k.vargsiukai);
+    rusiuotiPagalPasirinkima(k.kietiakiai);
 
     irasytiIFaila(k.vargsiukai, "vargsiukai.txt");
     irasytiIFaila(k.kietiakiai, "kietiakiai.txt");
