@@ -4,6 +4,8 @@
 #include <fstream>
 #include <sstream>
 #include <cstdlib>
+#include <filesystem>
+#include <algorithm>
 
 using namespace std;
 
@@ -60,17 +62,39 @@ bool nuskaitytiFaila(const string &failoPav, vector<studentas> &s) {
     return true;
 }
 void nuskaitytiIsFailo(vector<studentas> &s) {
+    vector<pair<uintmax_t, string>> rasti;
+    for (const auto &e : filesystem::directory_iterator(".")) {
+        if (!e.is_regular_file()) continue;
+        string pav = e.path().filename().string();
+        if (pav.rfind("studentai", 0) == 0 && e.path().extension() == ".txt")
+            rasti.push_back({e.file_size(), pav});
+    }
+    sort(rasti.begin(), rasti.end());
+
     string failoPav;
-    cout << "Iveskite failo pavadinima: ";
-    cin >> failoPav;
-    cin.ignore();
+    if (!rasti.empty()) {
+        cout << "Rasti failai:\n";
+        for (size_t i = 0; i < rasti.size(); i++)
+            cout << "  " << (i + 1) << " - " << rasti[i].second << "\n";
+        cout << "  0 - Ivesti kita pavadinima\n";
+        cout << "Pasirinkimas: ";
+        size_t p;
+        cin >> p;
+        cin.ignore();
+        if (p >= 1 && p <= rasti.size()) failoPav = rasti[p - 1].second;
+    }
+    if (failoPav.empty()) {
+        cout << "Iveskite failo pavadinima: ";
+        cin >> failoPav;
+        cin.ignore();
+    }
     Timer t;
     if (!nuskaitytiFaila(failoPav, s)) {
         cout << "Nepavyko atidaryti failo\n";
         return;
     }
-    cout << "Duomenys is failo nuskaityti (" << s.size() << " studentu) per "
-         << t.elapsed() << " s.\n";
+    cout << "Duomenys is failo " << failoPav << " nuskaityti (" << s.size()
+         << " studentu) per " << t.elapsed() << " s.\n";
 }
 void generuotiAtsitiktinai(vector<studentas> &s) {
     int studSk;
