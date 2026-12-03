@@ -1,6 +1,7 @@
 #include "testas.h"
 #include "konteineriai.h"
 #include "timer.h"
+#include "lentele.h"
 #include <iostream>
 #include <iomanip>
 
@@ -40,10 +41,8 @@ bool matuotiViena(int n, Laikai &l) {
 template <typename C>
 void testuotiVienaKonteineri(const string &pavadinimas) {
     cout << "\n### " << pavadinimas << " (kiekvieno zingsnio vidurkis is "
-         << BANDYMU << " bandymu)\n\n";
-    cout << "| Irasu | Nuskaitymas | Dalinimas | Rusiavimas | Isvedimas | Viso |\n";
-    cout << "|---|---|---|---|---|---|\n";
-    cout << fixed << setprecision(4);
+         << BANDYMU << " bandymu, laikas sekundemis)\n";
+    lenteleAntraste();
     for (int n : DYDZIAI) {
         Laikai suma;
         bool pavyko = true;
@@ -55,21 +54,15 @@ void testuotiVienaKonteineri(const string &pavadinimas) {
             suma.rusiavimas  += l.rusiavimas;
             suma.isvedimas   += l.isvedimas;
         }
-        if (!pavyko) {
-            cout << "| " << n << " | failas nerastas - pirma pasirinkite meniu 5 |\n";
-            continue;
-        }
-        cout << "| " << n << " | " << suma.nuskaitymas / BANDYMU
-             << " | " << suma.dalinimas / BANDYMU
-             << " | " << suma.rusiavimas / BANDYMU
-             << " | " << suma.isvedimas / BANDYMU
-             << " | " << suma.viso() / BANDYMU << " |" << endl;
+        if (!pavyko) { lenteleKlaida(n); continue; }
+        lenteleEilute(n, suma.nuskaitymas / BANDYMU, suma.dalinimas / BANDYMU,
+                         suma.rusiavimas / BANDYMU, suma.isvedimas / BANDYMU);
     }
 }
 void testuotiKonteinerius() {
     testuotiVienaKonteineri<vector<studentas>>("std::vector");
     testuotiVienaKonteineri<list<studentas>>("std::list");
-    cout << "\nLaikai sekundemis. Lenteles galima kopijuoti i README.md.\n";
+    cout << "\nLenteles galima kopijuoti tiesiai i README.md.\n";
 }
 void rankinisSuAdresais() {
     cout << "Kuri konteineri naudoti? 1 - vector, 2 - list: ";
