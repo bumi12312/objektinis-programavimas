@@ -11,14 +11,12 @@
 #include "analize.h"
 #include "testas.h"
 #include "strategijos_testas.h"
-#include "build_info.h"
 
 using namespace std;
 
 int main()
 {
     srand((unsigned)time(0));
-    perspetiJeiNeOptimizuota();
     vector<studentas> s;
     int pasirink;
     do {
