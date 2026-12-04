@@ -6,7 +6,6 @@
 #include "timer.h"
 #include "lentele.h"
 #include "rusiavimas.h"
-#include "build_info.h"
 #include <iostream>
 #include <iomanip>
 #include <vector>
@@ -16,7 +15,6 @@ using namespace std;
 
 void spartosAnalize() {
     const int dydziai[] = {1000, 10000, 100000, 1000000, 10000000};
-    perspetiJeiNeOptimizuota();
     pasirinktiRusiavima();
     cout << "\n### Spartos analize (laikas sekundemis, rusiavimas: "
          << rusiavimoPavadinimas(dabartinisRusiavimas()) << ")\n";
