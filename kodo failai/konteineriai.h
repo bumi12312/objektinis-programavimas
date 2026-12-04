@@ -11,6 +11,7 @@
 #include <utility>
 #include <vector>
 #include "studentas.h"
+#include "rusiavimas.h"
 
 template <typename C>
 bool skaitytiKonteineri(const std::string &failoPav, C &s) {
@@ -45,14 +46,9 @@ void dalintiKonteineri(C &s, C &vargsiukai, C &kietiakiai) {
     }
 }
 
-inline bool maziauPagalBala(const studentas &a, const studentas &b) {
-    return a.galutinisVid < b.galutinisVid;
-}
-inline void rusiuotiKonteineri(std::vector<studentas> &v) {
-    std::sort(v.begin(), v.end(), maziauPagalBala);
-}
-inline void rusiuotiKonteineri(std::list<studentas> &l) {
-    l.sort(maziauPagalBala);
+template <typename C>
+inline void rusiuotiKonteineri(C &c) {
+    rusiuotiPagalPasirinkima(c);
 }
 
 template <typename C>
@@ -66,7 +62,6 @@ void rasytiKonteineri(const C &v, const std::string &pavadinimas) {
             << stud.galutinisVid << "\n";
     }
 }
-// 5) Rankinis ivedimas bet kokiam konteineriui + objekto adresas atmintyje
 template <typename C>
 void ivestiRankiniuSuAdresais(C &s) {
     using namespace std;
