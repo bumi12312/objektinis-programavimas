@@ -1,6 +1,8 @@
 #include "testas.h"
 #include "konteineriai.h"
 #include "timer.h"
+#include "rusiavimas.h"
+#include "build_info.h"
 #include <iostream>
 #include <iomanip>
 #include <vector>
@@ -114,6 +116,7 @@ void spausdintiDetaliaAtaskaita(const string &konteinerioPav, const vector<Laika
 
 void spausdintiPalyginimoLenteles(const vector<Laikai> &vek, const vector<Laikai> &lst) {
     cout << "  VECTOR IR LIST SPARTOS PALYGINIMAS PAGAL OPERACIJAS\n";
+    cout << "  Rusiavimas: " << rusiavimoPavadinimas(dabartinisRusiavimas()) << "\n";
     cout << fixed << setprecision(5);
 
     for (int i = 0; i < KIEK_DYDZIU; i++) {
@@ -160,6 +163,8 @@ void spausdintiPalyginimoLenteles(const vector<Laikai> &vek, const vector<Laikai
 }
 
 void testuotiKonteinerius() {
+    perspetiJeiNeOptimizuota();
+    pasirinktiRusiavima();
     vector<Laikai> vekRez = rinktiKonteinerioLaikus<vector<studentas>>("std::vector");
     vector<Laikai> listRez = rinktiKonteinerioLaikus<list<studentas>>("std::list");
 
@@ -185,3 +190,4 @@ void rankinisSuAdresais() {
         rodytiSuAdresais(s);
     }
 }
+
