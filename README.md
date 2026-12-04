@@ -56,7 +56,13 @@ Testavimo sistema:
 
 ## Failų generavimas
 
-<img width="734" height="155" alt="image" src="https://github.com/user-attachments/assets/3b520f6d-243c-42fd-b445-d0c116619978" />
+| Įrašų skaičius | Laikas (s) | 
+|----------------|------------| 
+| 1000 | 0.001455 |
+| 10000 | 0.004054 | 
+| 100000 | 0.035151 | 
+| 1000000 | 0.32785 | 
+| 10000000 | 3.32368 |
 
 ## Failų testavimas (vector tipo konteineriai):
 
