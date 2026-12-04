@@ -68,127 +68,185 @@ Testavimo sistema:
 
 1000 įrašų:
 
-<img width="975" height="126" alt="image" src="https://github.com/user-attachments/assets/c76440d1-4094-4513-a449-7139a2fc214f" />
+<img width="1784" height="270" alt="image" src="https://github.com/user-attachments/assets/721d3335-7a07-42cf-b258-4664d97821eb" />
 
 10000 įrašų:
 
-<img width="975" height="124" alt="image" src="https://github.com/user-attachments/assets/59f31542-dd6a-412f-9803-f6ef03c3fafc" />
+<img width="1802" height="272" alt="image" src="https://github.com/user-attachments/assets/926973bc-5434-468e-a124-a6b43d2ca107" />
 
 100000 įrašų:
 
-<img width="975" height="129" alt="image" src="https://github.com/user-attachments/assets/f2db36b8-77e8-4789-ab99-2c884cbcc155" />
+<img width="1816" height="274" alt="image" src="https://github.com/user-attachments/assets/42a95cb4-a098-4ed3-9685-565b414f235f" />
 
 1000000 įrašų:
 
-<img width="975" height="120" alt="image" src="https://github.com/user-attachments/assets/ef6f9117-c669-40f1-8875-dfdd40f01d9f" />
+<img width="1844" height="262" alt="image" src="https://github.com/user-attachments/assets/5ad01bf7-f825-4364-a169-cfc5d8b93f75" />
 
 10000000 įrašų:
 
-<img width="975" height="118" alt="image" src="https://github.com/user-attachments/assets/0ca02b6f-3509-4cef-88a6-0ab5bdcece52" />
+<img width="1858" height="266" alt="image" src="https://github.com/user-attachments/assets/4c7dfe92-96e0-4dbc-84d9-5924e10a8c59" />
 
 ## Failų testavimas (list tipo konteineriai):
 
 1000 įrašų:
 
-<img width="975" height="128" alt="image" src="https://github.com/user-attachments/assets/2a7f0620-a9af-4bad-99cc-6261c3e7b4f1" />
+<img width="1782" height="272" alt="image" src="https://github.com/user-attachments/assets/0464fdb3-1402-4a3d-9db6-9b813c48cd0f" />
 
 10000 įrašų:
 
-<img width="975" height="126" alt="image" src="https://github.com/user-attachments/assets/4b78a4bd-6c96-4343-a3e7-dc7a6eb3488d" />
+<img width="1800" height="268" alt="image" src="https://github.com/user-attachments/assets/e0e3b1b7-af29-490d-9fec-a5366ce7f90e" />
 
 100000 įrašų:
 
-<img width="975" height="124" alt="image" src="https://github.com/user-attachments/assets/969dbfc9-8415-42ae-bddd-53a40a764a8d" />
+<img width="1812" height="270" alt="image" src="https://github.com/user-attachments/assets/b2bb8524-30f7-4af0-8541-5e1fa122ee4d" />
 
 1000000 įrašų:
 
-<img width="975" height="123" alt="image" src="https://github.com/user-attachments/assets/ac2a6df7-3d72-4a6d-b585-be46863e916d" />
+<img width="1842" height="268" alt="image" src="https://github.com/user-attachments/assets/f4093aad-2983-425d-a028-d82830a60009" />
 
 10000000 įrašų:
 
-<img width="975" height="119" alt="image" src="https://github.com/user-attachments/assets/d421db65-c79c-4226-9fd0-19359895d4a8" />
+<img width="1854" height="262" alt="image" src="https://github.com/user-attachments/assets/b9c89ac1-6baf-4429-bebb-1bbea4753857" />
 
-## Konteinerių palyginimas (`std::vector` vs `std::list`):
+## Konteinerių palyginimas (`std::vector` vs `std::list`)
 
-### 1 000 įrašų:
+Matavimai atlikti apdorojant failus nuo `1 000` iki `10 000 000` įrašų (rūšiavimas pagal galutinį balą):
 
+### 1 000 įrašų
 | Operacija | Vector (s) | List (s) |
 | :--- | :---: | :---: |
-| Nuskaitymas | 0.00138 | 0.00133 |
-| Dalinimas | 0.00011 | 0.00010 |
-| Rūšiavimas | 0.00013 | 0.00008 |
-| Išvedimas (kietiakiai) | 0.00216 | 0.01531 |
-| Išvedimas (vargšiukai) | 0.00168 | 0.00997 |
-| **Viso** | **0.00546** | **0.02680** |
+| Nuskaitymas | 0.00187 | 0.00184 |
+| Dalinimas | 0.00015 | 0.00016 |
+| Rūšiavimas | 0.00022 | 0.00012 |
+| Išvedimas (kietiakiai) | 0.00879 | 0.00787 |
+| Išvedimas (vargšiukai) | 0.00628 | 0.00565 |
+| **Viso** | **0.01731** | **0.01563** |
 
-### 10 000 įrašų:
-
+### 10 000 įrašų
 | Operacija | Vector (s) | List (s) |
 | :--- | :---: | :---: |
-| Nuskaitymas | 0.01053 | 0.00936 |
-| Dalinimas | 0.00111 | 0.00092 |
-| Rūšiavimas | 0.00113 | 0.00156 |
-| Išvedimas (kietiakiai) | 0.00538 | 0.00679 |
-| Išvedimas (vargšiukai) | 0.00374 | 0.00478 |
-| **Viso** | **0.02188** | **0.02341** |
+| Nuskaitymas | 0.01206 | 0.01292 |
+| Dalinimas | 0.00081 | 0.00155 |
+| Rūšiavimas | 0.00190 | 0.00248 |
+| Išvedimas (kietiakiai) | 0.01021 | 0.01915 |
+| Išvedimas (vargšiukai) | 0.00624 | 0.00773 |
+| **Viso** | **0.03123** | **0.04383** |
 
-### 100 000 įrašų:
-
+### 100 000 įrašų
 | Operacija | Vector (s) | List (s) |
 | :--- | :---: | :---: |
-| Nuskaitymas | 0.07710 | 0.09679 |
-| Dalinimas | 0.00778 | 0.01036 |
-| Rūšiavimas | 0.01357 | 0.05062 |
-| Išvedimas (kietiakiai) | 0.03220 | 0.05698 |
-| Išvedimas (vargšiukai) | 0.02281 | 0.04014 |
-| **Viso** | **0.15346** | **0.25489** |
+| Nuskaitymas | 0.12939 | 0.13372 |
+| Dalinimas | 0.01206 | 0.01823 |
+| Rūšiavimas | 0.03116 | 0.09533 |
+| Išvedimas (kietiakiai) | 0.08989 | 0.10513 |
+| Išvedimas (vargšiukai) | 0.06908 | 0.07236 |
+| **Viso** | **0.33157** | **0.42476** |
 
-### 1 000 000 įrašų:
-
+### 1 000 000 įrašų
 | Operacija | Vector (s) | List (s) |
 | :--- | :---: | :---: |
-| Nuskaitymas | 0.67681 | 1.05186 |
-| Dalinimas | 0.07455 | 0.10406 |
-| Rūšiavimas | 0.16367 | 1.11279 |
-| Išvedimas (kietiakiai) | 0.31037 | 0.60290 |
-| Išvedimas (vargšiukai) | 0.21414 | 0.40782 |
-| **Viso** | **1.43954** | **3.27943** |
+| Nuskaitymas | 1.11905 | 1.42057 |
+| Dalinimas | 0.11981 | 0.17740 |
+| Rūšiavimas | 0.34569 | 1.71010 |
+| Išvedimas (kietiakiai) | 0.63137 | 1.17117 |
+| Išvedimas (vargšiukai) | 0.45631 | 0.78135 |
+| **Viso** | **2.67222** | **5.26059** |
 
-### 10 000 000 įrašų:
-
+### 10 000 000 įrašų
 | Operacija | Vector (s) | List (s) |
 | :--- | :---: | :---: |
-| Nuskaitymas | 9.03028 | 10.21016 |
-| Dalinimas | 0.61413 | 1.05008 |
-| Rūšiavimas | 2.52699 | 10.72600 |
-| Išvedimas (kietiakiai) | 4.07423 | 5.24164 |
-| Išvedimas (vargšiukai) | 3.09844 | 3.96007 |
-| **Viso** | **19.34406** | **31.18795** |
+| Nuskaitymas | 2.94296 | 3.67503 |
+| Dalinimas | 0.28958 | 0.46019 |
+| Rūšiavimas | 1.14340 | 3.68235 |
+| Išvedimas (kietiakiai) | 2.02912 | 2.70843 |
+| Išvedimas (vargšiukai) | 1.44773 | 2.04600 |
+| **Viso** | **7.85280** | **12.57200** |
 
 ## Strategijų testavimas
 
-1 strategija: Bendro konteinerio skaidymas i du naujus konteinerius (vargsiukai ir kietiakiai):
+## Studentų skirstymo strategijų palyginimas (3 bandymų vidurkis)
 
-<img width="864" height="270" alt="image" src="https://github.com/user-attachments/assets/d91b87dd-2361-40be-a00f-469ab323623b" />
+* **1 strategija:** bendro konteinerio skaidymas į du naujus konteinerius (`vargsiukai` ir `kietiakiai`), paliekant pradinį konteinerį nepakeistą.
+* **2 strategija:** vieno naujo konteinerio (`vargsiukai`) sukūrimas ir atitinkamų įrašų trynimas iš bendro konteinerio (`erase`). *(Pastaba: `std::vector` su `1 000 000` ir `10 000 000` įrašų šioje strategijoje netestuotas dėl kvadratinio $O(n^2)$ sudėtingumo – jau ties `100 000` įrašų vykdymas užtruko `18,66 s`).*
+* **3 strategija:** optimizuotas skaidymas vietoje (`std::vector` – `std::partition` + elementų perkėlimas `std::make_move_iterator`, `std::list` – mazgų perkėlimas per `std::list::splice`).
 
-2 strategija: Skaidymas panaudojant viena nauja konteineri (vargsiukai) ir trynima is bendro:
+### 1 strategija (s)
+| Įrašų skaičius | Vector (s) | List (s) |
+| :--- | :---: | :---: |
+| 1 000 | 0.00021 | 0.00017 |
+| 10 000 | 0.00161 | 0.00151 |
+| 100 000 | 0.01320 | 0.01746 |
+| 1 000 000 | 0.13609 | 0.21424 |
+| 10 000 000 | 0.46285 | 0.47886 |
 
-<img width="866" height="272" alt="image" src="https://github.com/user-attachments/assets/9a774b4a-ffe5-4cfd-9489-922966e69b04" />
+### 2 strategija (s)
+| Įrašų skaičius | Vector (s) | List (s) |
+| :--- | :---: | :---: |
+| 1 000 | 0.00179 | 0.00014 |
+| 10 000 | 0.16201 | 0.00064 |
+| 100 000 | 18.65723 | 0.00747 |
+| 1 000 000 | - | 0.07991 |
+| 10 000 000 | - | 0.14764 |
 
-3 strategija: Optimizuotas skaidymas (vector: partition + move, list: splice):
+### 3 strategija (s)
+| Įrašų skaičius | Vector (s) | List (s) |
+| :--- | :---: | :---: |
+| 1 000 | 0.00004 | 0.00001 |
+| 10 000 | 0.00033 | 0.00014 |
+| 100 000 | 0.00324 | 0.00275 |
+| 1 000 000 | 0.03116 | 0.02856 |
+| 10 000 000 | 0.08643 | 0.06834 |
 
-<img width="872" height="278" alt="image" src="https://github.com/user-attachments/assets/f645c165-73c2-4465-b0ae-0c75c9e8db5e" />
+## STL algoritmų palyginimas (`std::vector`, 3 strategija)
+
+Palyginti keturi realizacijos variantai:
+* **3a (`copy + remove`):** `std::copy_if` į `vargsiukai` + `std::remove_if` su `erase` pradiniame vektoriuje.
+* **3b (`partition`):** `std::partition` + perkėlimas į `vargsiukai` ir `erase`.
+* **3c (`stable_partition`):** `std::stable_partition` (išlaikant pradinę tvarką) + perkėlimas ir `erase`.
+* **3d (`remove_copy_if`):** `std::remove_copy_if` + `std::remove_if` su `erase`.
+
+| Įrašų skaičius | 3a copy+remove (s) | 3b partition (s) | 3c stable_part (s) | 3d remove_copy (s) |
+| :--- | :---: | :---: | :---: | :---: |
+| 1 000 | 0.00010 | 0.00004 | 0.00008 | 0.00018 |
+| 10 000 | 0.00145 | 0.00033 | 0.00090 | 0.00158 |
+| 100 000 | 0.01020 | 0.00324 | 0.00777 | 0.01431 |
+| 1 000 000 | 0.10620 | 0.03116 | 0.06750 | 0.14352 |
+| 10 000 000 | 0.30661 | 0.08643 | 0.26312 | 0.49473 |
+
+## Laikų sklaida (min – max per 3 bandymus) ir atminties sąnaudos
+
+### `std::vector` laikų sklaida (s)
+| Įrašų skaičius | 1 strategija | 2 strategija | 3 strategija (`partition`) |
+| :--- | :---: | :---: | :---: |
+| 1 000 | 0.0002 – 0.0002 | 0.0016 – 0.0021 | 0.0000 – 0.0001 |
+| 10 000 | 0.0015 – 0.0017 | 0.1540 – 0.1769 | 0.0003 – 0.0003 |
+| 100 000 | 0.0121 – 0.0151 | 18.3383 – 18.8210 | 0.0031 – 0.0034 |
+| 1 000 000 | 0.1320 – 0.1389 | - | 0.0288 – 0.0327 |
+| 10 000 000 | 0.3951 – 0.5548 | - | 0.0856 – 0.0870 |
+
+### `std::list` laikų sklaida (s)
+| Įrašų skaičius | 1 strategija | 2 strategija | 3 strategija (`splice`) |
+| :--- | :---: | :---: | :---: |
+| 1 000 | 0.0002 – 0.0002 | 0.0001 – 0.0003 | 0.0000 – 0.0000 |
+| 10 000 | 0.0015 – 0.0016 | 0.0006 – 0.0007 | 0.0001 – 0.0002 |
+| 100 000 | 0.0164 – 0.0191 | 0.0069 – 0.0083 | 0.0023 – 0.0032 |
+| 1 000 000 | 0.1916 – 0.2501 | 0.0770 – 0.0826 | 0.0268 – 0.0310 |
+| 10 000 000 | 0.4634 – 0.4966 | 0.1349 – 0.1643 | 0.0554 – 0.0941 |
+
+### Apytikslės atminties sąnaudos po dalijimo
+| Įrašų skaičius | 1 str. objektų sk. | 2/3 str. objektų sk. | Vector 1 str. (MB) | Vector 2/3 str. (MB) | List 1 str. (MB) | List 2/3 str. (MB) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 000 | 2 000 | 1 000 | 0.26 | 0.13 | 0.27 | 0.13 |
+| 10 000 | 20 000 | 10 000 | 2.59 | 1.30 | 2.67 | 1.34 |
+| 100 000 | 200 000 | 100 000 | 25.94 | 12.97 | 26.70 | 13.35 |
+| 1 000 000 | 2 000 000 | 1 000 000 | 259.40 | 129.70 | 267.03 | 133.51 |
+| 10 000 000 | 5 829 988 | 2 914 994 | 756.15 | 378.07 | 778.39 | 389.19 |
 
 # Išvados
 
-1. **`std::vector` ir `std::list` spartos palyginimas:**
-   * Didėjant įrašų skaičiui (`100 000` – `10 000 000`), `std::vector` yra ženkliai spartesnis už `std::list` visose operacijose.
-   * Didžiausias skirtumas išryškėja **rūšiavimo** etape: surūšiuoti `1 000 000` įrašų su `std::vector` užtruko `0,16 s`, o su `std::list` – `1,11 s` (~6,8 karto lėčiau);
-2. **Duomenų kiekio įtaka:**
-   * Mažuose failuose (`1 000` – `10 000` įrašų) abiejų konteinerių apdorojimo laikas skiriasi tik tūkstantosiomis sekundės dalimis (`0,02188 s` vs `0,02341 s` ties `10 000` įrašų), o galutinį rezultatą labiau veikia disko įvesties/išvesties (I/O) svyravimai nei paties konteinerio struktūra. Realus duomenų struktūros pranašumas pasimato tik nuo `100 000` ir daugiau įrašų.
+# Išvados
 
-3. **Studentų skirstymo strategijų efektyvumas:**
-   * **1 strategija** (skaidymas į du naujus konteinerius) veikia tiesiniu $O(n)$ laiku ir yra greita, tačiau reikalauja dvigubai daugiau operatyviosios atminties, nes vienu metu atmintyje laikomas ir pradinis konteineris, ir abi išskaidytos jo kopijos.
-   * **2 strategija** (vienas naujas konteineris + trynimas iš bendro) su mažais failais dirba pakankamai greitai, tačiau didėjant įrašų skaičiui `std::vector` vykdymo laikas pradeda drastiškai ilgėti.
-   * **3 strategija** (optimizuotas skaidymas naudojant `std::partition` + perkėlimą vektoriui ir `std::list::splice` sąrašui) yra greičiausia ir efektyviausia – ji išlaiko tiesinį $O(n)$ veikimo laiką ir nešvaisto papildomos atminties duomenų kopijavimui.
+1. **`std::vector` ir `std::list` palyginimas:** Mažuose failuose (`1 000` įrašų) abiejų konteinerių sparta panaši (`0,017 s` vs `0,016 s`), nes laiką lemia disko I/O operacijos. Nuo `100 000` įrašų `std::vector` tampa ~2 kartus spartesnis (`2,67 s` vs `5,26 s` ties `1 000 000` įrašų), ypač rūšiavimo etape (`0,35 s` vs `1,71 s`), dėl nuoseklaus duomenų išdėstymo atmintyje.
+2. **Skirstymo strategijos:** **1 strategija** veikia tiesiniu $O(n)$ laiku, bet sunaudoja dvigubai daugiau atminties (`259,4 MB` vs `129,7 MB` ties `1 000 000` įrašų). **2 strategija** efektyvi tik `std::list` ($O(1)$ trynimas), o `std::vector` dėl elementų perstūmimo ($O(n^2)$) ties `100 000` įrašų užtrunka net `18,66 s`. **3 strategija** yra optimaliausia: taupo pusę atminties ir veikia greičiausiai (`0,086 s` vektoriui ir `0,068 s` sąrašui ties `10 000 000` įrašų).
+3. **STL algoritmai (`std::vector`):** Greičiausias yra **`std::partition`** (`0,086 s` ties `10 000 000` įrašų), nes pergrupuoja elementus vienu praėjimu vietoje. **`std::stable_partition`** veikia ~3 kartus lėčiau (`0,263 s`) dėl pradinės tvarkos išlaikymo, o dvigubo praėjimo algoritmai (`copy_if + remove_if`, `remove_copy_if`) yra lėčiausi (`0,307 s` – `0,495 s`).
 
