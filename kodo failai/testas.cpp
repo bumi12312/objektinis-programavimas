@@ -2,7 +2,6 @@
 #include "konteineriai.h"
 #include "timer.h"
 #include "rusiavimas.h"
-#include "build_info.h"
 #include <iostream>
 #include <iomanip>
 #include <vector>
@@ -163,7 +162,6 @@ void spausdintiPalyginimoLenteles(const vector<Laikai> &vek, const vector<Laikai
 }
 
 void testuotiKonteinerius() {
-    perspetiJeiNeOptimizuota();
     pasirinktiRusiavima();
     vector<Laikai> vekRez = rinktiKonteinerioLaikus<vector<studentas>>("std::vector");
     vector<Laikai> listRez = rinktiKonteinerioLaikus<list<studentas>>("std::list");
