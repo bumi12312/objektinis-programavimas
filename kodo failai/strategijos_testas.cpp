@@ -2,7 +2,6 @@
 #include "strategijos.h"
 #include "konteineriai.h"
 #include "timer.h"
-#include "build_info.h"
 #include <algorithm>
 #include <climits>
 #include <functional>
@@ -206,7 +205,6 @@ void spausdintiAtminti(const string &pavadinimas, const Rezultatai<C> &rez, size
 }
 
 void palygintiStrategijas() {
-    perspetiJeiNeOptimizuota();
 
     vector<Strategija<Vek>> vekStr = {
         {"1 strat. (kopijavimas)", dalintiS1<Vek>, INT_MAX},
