@@ -54,6 +54,13 @@ inline void dalintiVekS3c(std::vector<studentas> &s, std::vector<studentas> &var
     vargsiukai.assign(std::make_move_iterator(riba), std::make_move_iterator(s.end()));
     s.erase(riba, s.end());
 }
+inline void dalintiVekS3d(std::vector<studentas> &s, std::vector<studentas> &vargsiukai,
+                          std::vector<studentas> &kietiakiai)
+{
+    std::remove_copy_if(s.begin(), s.end(), std::back_inserter(vargsiukai),
+                        [](const studentas &x) { return !yraVargsiukas(x); });
+    std::remove_copy_if(s.begin(), s.end(), std::back_inserter(kietiakiai), yraVargsiukas);
+}
 inline void dalintiListS3(std::list<studentas> &s, std::list<studentas> &vargsiukai,
                           std::list<studentas> &) 
 {
