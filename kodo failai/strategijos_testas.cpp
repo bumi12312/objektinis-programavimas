@@ -2,12 +2,6 @@
 #include "strategijos.h"
 #include "konteineriai.h"
 #include "timer.h"
-#if __has_include("build_info.h")
-#include "build_info.h"
-#define ISPEJIMAS_JEI_NE_RELEASE() perspetiJeiNeOptimizuota()
-#else
-#define ISPEJIMAS_JEI_NE_RELEASE() ((void)0)
-#endif
 #include <algorithm>
 #include <cctype>
 #include <climits>
@@ -27,10 +21,9 @@ typedef vector<studentas> Vek;
 typedef list<studentas> Sar;
 
 const int BANDYMU = 3;
-// 2 strategija su std::vector yra O(n^2): didesniems failams neleidziame (uztruktu valandas).
+
 const int MAX_NAIVUS_VEKTORIUS = 100000;
 
-// Strategiju vietos sarasuose (kad lenteliu kodas nesiremtu "pirmas/paskutinis").
 enum VekIdx { V_S1 = 0, V_S2, V_S3A, V_S3B, V_S3C, V_S3D };
 enum SarIdx { L_S1 = 0, L_S2, L_S3 };
 
@@ -39,22 +32,21 @@ struct Strategija {
     string pavadinimas;
     function<void(C &, C &, C &)> vykdyti;
     int maxIrasu;
-    bool aktyvi = true;   // ar si strategija pasirinkta matuoti
+    bool aktyvi = true;
 };
 
 template <typename C>
 struct Rezultatai {
     vector<int> dydziai;
-    vector<vector<double>> vid, minL, maxL;   // [dydis][strategija]; -1 = nematuota
-    vector<vector<size_t>> objektai;          // [dydis][strategija]
-    vector<double> baitaiVienam;              // [dydis]
+    vector<vector<double>> vid, minL, maxL;
+    vector<vector<size_t>> objektai;
+    vector<double> baitaiVienam;
 };
 
-// Apytikslis vieno studento dydis atmintyje: sizeof + ND masyvas + ilgos eilutes.
 template <typename C>
 double vidBaitaiVienam(const C &c, size_t priedasMazgui) {
     if (c.empty()) return 0.0;
-    static const size_t SSO = string().capacity();   // trumpos eilutes neuzima dinamines atminties
+    static const size_t SSO = string().capacity();
     double suma = 0.0;
     for (const auto &s : c) {
         suma += sizeof(studentas) + s.nd.capacity() * sizeof(int);
@@ -64,8 +56,6 @@ double vidBaitaiVienam(const C &c, size_t priedasMazgui) {
     return suma / c.size() + priedasMazgui;
 }
 
-// Patikrina, kad dalijimas teisingas: tikslus vargsiuku skaicius, visi jie < 5.0,
-// o kietiakiai (atskirame konteineryje arba likusiame bendrame) visi >= 5.0.
 template <typename C>
 bool arTeisingai(const C &s, const C &vargsiukai, const C &kietiakiai, size_t n, size_t tikVarg) {
     size_t tikKiet = n - tikVarg;
@@ -96,7 +86,7 @@ void matuotiDydi(const C &baze, int n, const vector<Strategija<C>> &strategijos,
         double suma = 0.0, maz = 1e300, did = 0.0;
         size_t obj = 0;
         for (int b = 0; b < BANDYMU; b++) {
-            C s = baze;                    // kopija NEiskaiciuojama i laika
+            C s = baze;
             C vargsiukai, kietiakiai;
             Timer t;
             st.vykdyti(s, vargsiukai, kietiakiai);
@@ -169,7 +159,6 @@ void spausdintiVektoriaus3Variantus(const Rezultatai<Vek> &r) {
     cout << linija;
 }
 
-// Min - max tarp bandymu: parodo, kiek stabilus matavimas (ypac svarbu std::list).
 template <typename C>
 void spausdintiSklaida(const string &pavadinimas, const Rezultatai<C> &r,
                        const vector<pair<string, size_t>> &stulpeliai) {
@@ -226,12 +215,10 @@ void spausdintiAtminti(const string &pavadinimas, const Rezultatai<C> &rez, size
     cout << linija;
 }
 
-// Perskaito viena eilute ir isima visus joje esancius sveikuosius skaicius.
-// Tuscia eilute arba failo pabaiga -> tuscias sarasas (reiskia "numatytasis").
 static vector<int> skaitytiSkaicius() {
     string eil;
     vector<int> sk;
-    if (!getline(cin, eil)) return sk;   // EOF busena paliekame, kad main galetu baigti darba
+    if (!getline(cin, eil)) return sk;
     istringstream is(eil);
     int x;
     while (is >> x) sk.push_back(x);
@@ -242,7 +229,6 @@ static bool yra(const vector<int> &sk, int reiksme) {
     return find(sk.begin(), sk.end(), reiksme) != sk.end();
 }
 
-// Randa visus studentai<N>.txt failus dabartiniame aplanke ir grazina ju dydzius (N) didejimo tvarka.
 static vector<int> rastiFailuDydzius() {
     vector<int> dydziai;
     for (const auto &e : filesystem::directory_iterator(".")) {
@@ -269,9 +255,8 @@ void palygintiStrategijas() {
         return;
     }
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');   // likutis po meniu numerio
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-    // --- 1) kurias strategijas matuoti ---
     cout << "\nKurias strategijas matuoti?\n"
          << "  1 - 1 strategija (du nauji konteineriai)\n"
          << "  2 - 2 strategija (vienas naujas konteineris + trynimas)\n"
@@ -288,7 +273,6 @@ void palygintiStrategijas() {
         s1 = s2 = s3 = true;
     }
 
-    // --- 2) kuriuos failus naudoti ---
     cout << "\nKuriuos failus naudoti?\n";
     for (size_t i = 0; i < radiniai.size(); i++)
         cout << "  " << (i + 1) << " - studentai" << radiniai[i] << ".txt\n";
@@ -310,7 +294,6 @@ void palygintiStrategijas() {
         naudojami = radiniai;
     }
 
-    // --- 3) kuriuos konteinerius matuoti ---
     cout << "\nKuriuos konteinerius matuoti?\n"
          << "  1 - std::vector\n"
          << "  2 - std::list\n"
