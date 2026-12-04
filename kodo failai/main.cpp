@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include <vector>
 #include <cstdlib>
 #include <ctime>
@@ -10,12 +11,14 @@
 #include "analize.h"
 #include "testas.h"
 #include "strategijos_testas.h"
+#include "build_info.h"
 
 using namespace std;
 
 int main()
 {
     srand((unsigned)time(0));
+    perspetiJeiNeOptimizuota();
     vector<studentas> s;
     int pasirink;
     do {
@@ -33,6 +36,14 @@ int main()
         cout << "0 - Baigti darba\n";
         cout << "Pasirinkimas: ";
         cin >> pasirink;
+        if (!cin) {
+            if (cin.eof()) break;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Bandykite dar karta.\n";
+            pasirink = -1;
+            continue;
+        }
         switch (pasirink) {
             case 1:
                 ivestiRankiniu(s);
