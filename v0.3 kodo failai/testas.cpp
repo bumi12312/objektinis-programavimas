@@ -62,7 +62,6 @@ void testuotiVienaKonteineri(const string &pavadinimas) {
 void testuotiKonteinerius() {
     testuotiVienaKonteineri<vector<studentas>>("std::vector");
     testuotiVienaKonteineri<list<studentas>>("std::list");
-    cout << "\nLenteles galima kopijuoti tiesiai i README.md.\n";
 }
 void rankinisSuAdresais() {
     cout << "Kuri konteineri naudoti? 1 - vector, 2 - list: ";
