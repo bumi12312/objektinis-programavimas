@@ -247,7 +247,6 @@ static vector<int> rastiFailuDydzius() {
 }
 
 void palygintiStrategijas() {
-    ISPEJIMAS_JEI_NE_RELEASE();
 
     vector<int> radiniai = rastiFailuDydzius();
     if (radiniai.empty()) {
